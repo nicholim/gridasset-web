@@ -1,0 +1,50 @@
+# =============================================================================
+# terraform.tfvars -- copy to terraform.tfvars and fill in your values
+# =============================================================================
+
+aws_region  = "ap-east-1"
+app_name    = "gridasset-web"
+environment = "production"
+
+ecr_image_tag = "latest"
+
+# Blockchain RPC (browser-exposed) -- keep this a free/public endpoint.
+# The paid Alchemy/Infura URL goes into the SSM parameter sepolia-rpc-url
+# (server-only) so it never lands in the JS bundle.
+public_rpc_url  = "https://ethereum-sepolia-rpc.publicnode.com"
+main_chain_name = "sepolia"
+main_chain_id   = "11155111"
+
+# Public origin for CORS allowlist. Leave empty to default to http://<EIP>.
+app_url = ""
+
+# Email
+postmark_from_email = "your-email@example.com"
+
+# SSM Parameter Store paths
+# Create these ONCE before running terraform apply:
+#
+#   aws ssm put-parameter --region ap-east-1 \
+#     --name "/gridasset-web/production/jwt-secret" \
+#     --type SecureString \
+#     --value "YOUR_JWT_SECRET"
+#
+#   aws ssm put-parameter --region ap-east-1 \
+#     --name "/gridasset-web/production/postmark-api-key" \
+#     --type SecureString \
+#     --value "YOUR_POSTMARK_API_KEY"
+#
+#   aws ssm put-parameter --region ap-east-1 \
+#     --name "/gridasset-web/production/finnhub-api-key" \
+#     --type SecureString \
+#     --value "YOUR_FINNHUB_API_KEY"
+#
+#   aws ssm put-parameter --region ap-east-1 \
+#     --name "/gridasset-web/production/sepolia-rpc-url" \
+#     --type SecureString \
+#     --value "https://eth-sepolia.g.alchemy.com/v2/YOUR_KEY"
+
+jwt_secret_ssm_name       = "/gridasset-web/production/jwt-secret"
+postmark_api_key_ssm_name = "/gridasset-web/production/postmark-api-key"
+finnhub_api_key_ssm_name  = "/gridasset-web/production/finnhub-api-key"
+sepolia_rpc_url_ssm_name  = "/gridasset-web/production/sepolia-rpc-url"

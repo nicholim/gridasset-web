@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auth Debug Tool</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 4px;
+        }
+        .section h2 {
+            margin-top: 0;
+            color: #555;
+            font-size: 18px;
+        }
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 13px;
+        }
+        button {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            margin-right: 10px;
+        }
+        button:hover {
+            background: #b91c1c;
+        }
+        button.secondary {
+            background: #2563eb;
+        }
+        button.secondary:hover {
+            background: #1d4ed8;
+        }
+        .status {
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+        .status.success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        .status.error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Auth Debug Tool</h1>
+        
+        <div class="section">
+            <h2>LocalStorage Tokens</h2>
+            <pre id="localStorage-content">Loading...</pre>
+        </div>
+
+        <div class="section">
+            <h2>API Response (/api/auth/me)</h2>
+            <button class="secondary" onclick="fetchUserData()">Fetch User Data</button>
+            <pre id="api-response">Click button to fetch...</pre>
+        </div>
+
+        <div class="section">
+            <h2>Actions</h2>
+            <button onclick="clearAllTokens()">Clear All Tokens</button>
+            <button class="secondary" onclick="location.reload()">Refresh Page</button>
+            <div id="status"></div>
+        </div>
+    </div>
+
+    <script>
+        // Display localStorage content
+        function displayLocalStorage() {
+            const tokens = {
+                authToken: localStorage.getItem('authToken'),
+                'auth-token': localStorage.getItem('auth-token'),
+                user: localStorage.getItem('user')
+            };
+            
+            document.getElementById('localStorage-content').textContent = 
+                JSON.stringify(tokens, null, 2);
+        }
+
+        // Fetch user data from API
+        async function fetchUserData() {
+            const responseEl = document.getElementById('api-response');
+            responseEl.textContent = 'Fetching...';
+            
+            try {
+                const token = localStorage.getItem('authToken') || localStorage.getItem('auth-token');
+                
+                if (!token) {
+                    responseEl.textContent = 'No token found in localStorage';
+                    return;
+                }
+
+                const response = await fetch('/api/auth/me', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                const data = await response.json();
+                
+                responseEl.textContent = JSON.stringify({
+                    status: response.status,
+                    statusText: response.statusText,
+                    data: data
+                }, null, 2);
+            } catch (error) {
+                responseEl.textContent = `Error: ${error.message}`;
+            }
+        }
+
+        // Clear all tokens
+        function clearAllTokens() {
+            localStorage.removeItem('authToken');
+            localStorage.removeItem('auth-token');
+            localStorage.removeItem('user');
+            
+            const statusEl = document.getElementById('status');
+            statusEl.className = 'status success';
+            statusEl.textContent = '✓ All tokens cleared! You can now login fresh.';
+            
+            displayLocalStorage();
+            
+            setTimeout(() => {
+                statusEl.textContent = '';
+            }, 3000);
+        }
+
+        // Initialize
+        displayLocalStorage();
+    </script>
+</body>
+</html>

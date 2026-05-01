@@ -1,0 +1,863 @@
+{
+  "version": "1.0.0",
+  "description": "Application configuration \u2014 wallet roles; products[] is optional seed (prefer on-chain + runtime registry). Remove stale entries so dashboards show live deployed funds only.",
+  "wallets": {
+    "description": "Wallet addresses and their assigned roles",
+    "roles": {
+      "0x6a057190D57954Cbf96A0DA9ac72Af007f4360Dd": {
+        "role": "admin",
+        "name": "Admin (Account 0)",
+        "description": "Anvil account 0 - deployer with full admin access"
+      },
+      "0xD30B00dD3757a1b3D3903e4c778a174e35e6cC6f": {
+        "role": "investor",
+        "name": "Investor",
+        "description": "investor account"
+      },
+      "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D": {
+        "role": "fund_manager",
+        "name": "Fund Manager",
+        "description": "fund manager account"
+      },
+      "0x10921A2Df7670f1316Fd0239E0C29ef2aa14Bb0C": {
+        "role": "fund_manager",
+        "name": "Metamask",
+        "description": "Metamask local account"
+      },
+      "0xc2bed4bb0f34B4cD204e1595B93071FF19caa5a9": {
+        "role": "investor",
+        "name": "Metamask",
+        "description": "Metamask investor account"
+      }
+    },
+    "defaultRole": "investor"
+  },
+  "products": [
+    {
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "vaultAddress": "0x1A4E00C87E43337038EDA63952632ddE843C3380",
+      "comptrollerAddress": "0x948dA4C0f28DE898d965b82aFB0F5c37F6394b7C",
+      "name": "hello123",
+      "description": "",
+      "minimumInvestment": "100",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 150,
+        "performanceFeeBps": 2000,
+        "entryFeeBps": 50,
+        "exitFeeBps": 50
+      },
+      "targetAllocation": [
+        {
+          "symbol": "BTC",
+          "targetPct": 40,
+          "assetClass": "Cryptocurrency",
+          "priceSource": "binance"
+        },
+        {
+          "symbol": "ETH",
+          "targetPct": 30,
+          "assetClass": "Cryptocurrency",
+          "priceSource": "binance"
+        },
+        {
+          "symbol": "USDC",
+          "targetPct": 30,
+          "assetClass": "Stablecoin",
+          "priceSource": "binance"
+        }
+      ],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd3708eb1",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd3708eb2",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Test Fund",
+      "description": "A test fund",
+      "minimumInvestment": "100",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 150,
+        "performanceFeeBps": 2000,
+        "entryFeeBps": 50,
+        "exitFeeBps": 50
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd3708ebe",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd3708ebf",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Discoverable Fund",
+      "description": "",
+      "minimumInvestment": "0",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 0,
+        "performanceFeeBps": 0,
+        "entryFeeBps": 0,
+        "exitFeeBps": 0
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd3708ec1",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd3708ec2",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Allowlisted Fund",
+      "description": "",
+      "minimumInvestment": "0",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 0,
+        "performanceFeeBps": 0,
+        "entryFeeBps": 0,
+        "exitFeeBps": 0
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd3708eca",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd3708ecb",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Manager Fund",
+      "description": "",
+      "minimumInvestment": "0",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 0,
+        "performanceFeeBps": 0,
+        "entryFeeBps": 0,
+        "exitFeeBps": 0
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd3708ecd",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd3708ece",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Case Test Fund",
+      "description": "",
+      "minimumInvestment": "0",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 0,
+        "performanceFeeBps": 0,
+        "entryFeeBps": 0,
+        "exitFeeBps": 0
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd3708ed0",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd3708ed1",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Case Allowlist Fund",
+      "description": "",
+      "minimumInvestment": "0",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 0,
+        "performanceFeeBps": 0,
+        "entryFeeBps": 0,
+        "exitFeeBps": 0
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd375ce94",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd375ce95",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Test Fund",
+      "description": "A test fund",
+      "minimumInvestment": "100",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 150,
+        "performanceFeeBps": 2000,
+        "entryFeeBps": 50,
+        "exitFeeBps": 50
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd375ce9c",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd375ce9d",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Discoverable Fund",
+      "description": "",
+      "minimumInvestment": "0",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 0,
+        "performanceFeeBps": 0,
+        "entryFeeBps": 0,
+        "exitFeeBps": 0
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd375cea0",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd375cea1",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Allowlisted Fund",
+      "description": "",
+      "minimumInvestment": "0",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 0,
+        "performanceFeeBps": 0,
+        "entryFeeBps": 0,
+        "exitFeeBps": 0
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd375cea9",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd375ceaa",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Manager Fund",
+      "description": "",
+      "minimumInvestment": "0",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 0,
+        "performanceFeeBps": 0,
+        "entryFeeBps": 0,
+        "exitFeeBps": 0
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd375ceae",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd375ceaf",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Case Test Fund",
+      "description": "",
+      "minimumInvestment": "0",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 0,
+        "performanceFeeBps": 0,
+        "entryFeeBps": 0,
+        "exitFeeBps": 0
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd375ceb1",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd375ceb2",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Case Allowlist Fund",
+      "description": "",
+      "minimumInvestment": "0",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 0,
+        "performanceFeeBps": 0,
+        "entryFeeBps": 0,
+        "exitFeeBps": 0
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd3852707",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd3852708",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Test Fund",
+      "description": "A test fund",
+      "minimumInvestment": "100",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 150,
+        "performanceFeeBps": 2000,
+        "entryFeeBps": 50,
+        "exitFeeBps": 50
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd3852711",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd3852712",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Discoverable Fund",
+      "description": "",
+      "minimumInvestment": "0",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 0,
+        "performanceFeeBps": 0,
+        "entryFeeBps": 0,
+        "exitFeeBps": 0
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd3852714",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd3852715",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Allowlisted Fund",
+      "description": "",
+      "minimumInvestment": "0",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 0,
+        "performanceFeeBps": 0,
+        "entryFeeBps": 0,
+        "exitFeeBps": 0
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd385271d",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd385271e",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Manager Fund",
+      "description": "",
+      "minimumInvestment": "0",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 0,
+        "performanceFeeBps": 0,
+        "entryFeeBps": 0,
+        "exitFeeBps": 0
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd3852724",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd3852725",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Case Test Fund",
+      "description": "",
+      "minimumInvestment": "0",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 0,
+        "performanceFeeBps": 0,
+        "entryFeeBps": 0,
+        "exitFeeBps": 0
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd3852727",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd3852728",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Case Allowlist Fund",
+      "description": "",
+      "minimumInvestment": "0",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 0,
+        "performanceFeeBps": 0,
+        "entryFeeBps": 0,
+        "exitFeeBps": 0
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd3875cd3",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd3875cd4",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Test Fund",
+      "description": "A test fund",
+      "minimumInvestment": "100",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 150,
+        "performanceFeeBps": 2000,
+        "entryFeeBps": 50,
+        "exitFeeBps": 50
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd3875ce1",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd3875ce2",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Discoverable Fund",
+      "description": "",
+      "minimumInvestment": "0",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 0,
+        "performanceFeeBps": 0,
+        "entryFeeBps": 0,
+        "exitFeeBps": 0
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd3875ce2",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd3875ce3",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Allowlisted Fund",
+      "description": "",
+      "minimumInvestment": "0",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 0,
+        "performanceFeeBps": 0,
+        "entryFeeBps": 0,
+        "exitFeeBps": 0
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd3875cf2",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd3875cf3",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Manager Fund",
+      "description": "",
+      "minimumInvestment": "0",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 0,
+        "performanceFeeBps": 0,
+        "entryFeeBps": 0,
+        "exitFeeBps": 0
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd3875cf5",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd3875cf6",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Case Test Fund",
+      "description": "",
+      "minimumInvestment": "0",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 0,
+        "performanceFeeBps": 0,
+        "entryFeeBps": 0,
+        "exitFeeBps": 0
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd3875cfd",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd3875cfe",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Case Allowlist Fund",
+      "description": "",
+      "minimumInvestment": "0",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 0,
+        "performanceFeeBps": 0,
+        "entryFeeBps": 0,
+        "exitFeeBps": 0
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd3c53c09",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd3c53c0a",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Test Fund",
+      "description": "A test fund",
+      "minimumInvestment": "100",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 150,
+        "performanceFeeBps": 2000,
+        "entryFeeBps": 50,
+        "exitFeeBps": 50
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd3c53c28",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd3c53c29",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Discoverable Fund",
+      "description": "",
+      "minimumInvestment": "0",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 0,
+        "performanceFeeBps": 0,
+        "entryFeeBps": 0,
+        "exitFeeBps": 0
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd3c53c2a",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd3c53c2b",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Allowlisted Fund",
+      "description": "",
+      "minimumInvestment": "0",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 0,
+        "performanceFeeBps": 0,
+        "entryFeeBps": 0,
+        "exitFeeBps": 0
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd3c53c46",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd3c53c47",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Manager Fund",
+      "description": "",
+      "minimumInvestment": "0",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 0,
+        "performanceFeeBps": 0,
+        "entryFeeBps": 0,
+        "exitFeeBps": 0
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd3c53c4b",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd3c53c4c",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Case Test Fund",
+      "description": "",
+      "minimumInvestment": "0",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 0,
+        "performanceFeeBps": 0,
+        "entryFeeBps": 0,
+        "exitFeeBps": 0
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd3c53c51",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd3c53c52",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Case Allowlist Fund",
+      "description": "",
+      "minimumInvestment": "0",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 0,
+        "performanceFeeBps": 0,
+        "entryFeeBps": 0,
+        "exitFeeBps": 0
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd3c56efe",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd3c56eff",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Test Fund",
+      "description": "A test fund",
+      "minimumInvestment": "100",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 150,
+        "performanceFeeBps": 2000,
+        "entryFeeBps": 50,
+        "exitFeeBps": 50
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd3c56f0e",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd3c56f0f",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Discoverable Fund",
+      "description": "",
+      "minimumInvestment": "0",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 0,
+        "performanceFeeBps": 0,
+        "entryFeeBps": 0,
+        "exitFeeBps": 0
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd3c56f17",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd3c56f18",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Allowlisted Fund",
+      "description": "",
+      "minimumInvestment": "0",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 0,
+        "performanceFeeBps": 0,
+        "entryFeeBps": 0,
+        "exitFeeBps": 0
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd3c56f2b",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd3c56f2c",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Manager Fund",
+      "description": "",
+      "minimumInvestment": "0",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 0,
+        "performanceFeeBps": 0,
+        "entryFeeBps": 0,
+        "exitFeeBps": 0
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd3c56f2f",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd3c56f30",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Case Test Fund",
+      "description": "",
+      "minimumInvestment": "0",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 0,
+        "performanceFeeBps": 0,
+        "entryFeeBps": 0,
+        "exitFeeBps": 0
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd3c56f39",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd3c56f3a",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Case Allowlist Fund",
+      "description": "",
+      "minimumInvestment": "0",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 0,
+        "performanceFeeBps": 0,
+        "entryFeeBps": 0,
+        "exitFeeBps": 0
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd3d53465",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd3d53466",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Test Fund",
+      "description": "A test fund",
+      "minimumInvestment": "100",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 150,
+        "performanceFeeBps": 2000,
+        "entryFeeBps": 50,
+        "exitFeeBps": 50
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd3d53479",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd3d5347a",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Discoverable Fund",
+      "description": "",
+      "minimumInvestment": "0",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 0,
+        "performanceFeeBps": 0,
+        "entryFeeBps": 0,
+        "exitFeeBps": 0
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd3d5347a",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd3d5347b",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Allowlisted Fund",
+      "description": "",
+      "minimumInvestment": "0",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 0,
+        "performanceFeeBps": 0,
+        "entryFeeBps": 0,
+        "exitFeeBps": 0
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd3d5348b",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd3d5348c",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Manager Fund",
+      "description": "",
+      "minimumInvestment": "0",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 0,
+        "performanceFeeBps": 0,
+        "entryFeeBps": 0,
+        "exitFeeBps": 0
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd3d5348f",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd3d53490",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Case Test Fund",
+      "description": "",
+      "minimumInvestment": "0",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 0,
+        "performanceFeeBps": 0,
+        "entryFeeBps": 0,
+        "exitFeeBps": 0
+      },
+      "targetAllocation": [],
+      "active": true
+    },
+    {
+      "vaultAddress": "0x0000000000000000000000000000019dd3d53499",
+      "comptrollerAddress": "0x0000000000000000000000000000019dd3d5349a",
+      "fundManagerAddress": "0xc0BF24239Da844A2dAF25B422fbd2F4F7349aB4D",
+      "name": "Case Allowlist Fund",
+      "description": "",
+      "minimumInvestment": "0",
+      "denominationSymbol": "USDC",
+      "denominationDecimals": 6,
+      "fees": {
+        "managementFeeBps": 0,
+        "performanceFeeBps": 0,
+        "entryFeeBps": 0,
+        "exitFeeBps": 0
+      },
+      "targetAllocation": [],
+      "active": true
+    }
+  ],
+  "riskThresholds": {
+    "description": "Platform-wide risk threshold floor set by admin. Fund managers can tighten but not loosen these.",
+    "thresholds": {
+      "maxDrawdown": {
+        "warningLevel": 0.15,
+        "criticalLevel": 0.3
+      },
+      "volatility": {
+        "warningLevel": 0.4,
+        "criticalLevel": 0.8
+      },
+      "var95": {
+        "warningLevel": 0.03,
+        "criticalLevel": 0.07
+      },
+      "var99": {
+        "warningLevel": 0.05,
+        "criticalLevel": 0.1
+      },
+      "hhi": {
+        "warningLevel": 2500,
+        "criticalLevel": 5000
+      },
+      "sharpeRatio": {
+        "warningLevel": 0.5,
+        "criticalLevel": 0
+      },
+      "sortinoRatio": {
+        "warningLevel": 0.8,
+        "criticalLevel": 0
+      }
+    }
+  }
+}
